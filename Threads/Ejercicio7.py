@@ -1,29 +1,25 @@
 import threading
-import time
 
-# Función que ejecutará cada hilo
-def mostrar_mensaje(mensaje, repeticiones):
-    for i in range(1, repeticiones + 1):
-        print(f"Iteración {i}: {mensaje}")
-        time.sleep(0.75) 
+def analizar_temperaturas(estacion, temperaturas):
+    maxima = max(temperaturas)
+    minima = min(temperaturas)
+    media = sum(temperaturas) / 5
+    print("Temp. Max: ", maxima, "Temp. Min: ", minima, "Temp. Media", media)
+    
+
+Estación_Norte =  (12, 15, 14, 18, 16)
+Estación_Sur = (22, 25, 27, 24, 26)
+Estación_Centro = (17, 19, 16, 20, 18)
+
+hilo1 = threading.Thread(target=analizar_temperaturas, args=("Norte", Estación_Norte))
+hilo2 = threading.Thread(target=analizar_temperaturas, args=("Sur", Estación_Sur))
+hilo3 = threading.Thread(target=analizar_temperaturas, args=("Centro", Estación_Centro))
+
+hilo1.start()
+hilo2.start()
+hilo3.start()
 
 
-    hilo1 = threading.Thread(
-        target=mostrar_mensaje, args=("Hola desde el Hilo 1", 3)
-    )
-    hilo2 = threading.Thread(
-        target=mostrar_mensaje, args=("Saludos desde el Hilo 2", 4)
-    )
-    hilo3 = threading.Thread(
-        target=mostrar_mensaje, args=("Mensaje del Hilo 3", 2)
-    )
-
-    hilo1.start()
-    hilo2.start()
-    hilo3.start()
-
-    hilo1.join()
-    hilo2.join()
-    hilo3.join()
-
-    print("Todos los hilos han terminado.")
+hilo1.join()
+hilo2.join()
+hilo3.join()
